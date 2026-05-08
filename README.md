@@ -35,7 +35,7 @@ anthropic-openai-proxy/
 │     ├─ auth.go              # 鉴权和上游认证头处理
 │     └─ logger.go            # 日志和轮转
 ├─ launchers/
-│  └─ start-project.ps1       # 双击启动：打开终端并拉起浏览器
+│  └─ start-project.bat       # 双击启动：打开终端并拉起浏览器
 ├─ logs/                      # 运行日志目录
 ├─ scripts/
 │  ├─ run-background.ps1      # 后台启动
@@ -71,7 +71,7 @@ proxy.pid
 直接双击：
 
 ```text
-launchers/start-project.ps1
+launchers/start-project.bat
 ```
 
 这个脚本会：
