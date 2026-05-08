@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anthropic &#36716; OpenAI Proxy</title>
+  <style>
+    :root{--bg:#0d1117;--panel:#121923;--text:#e6edf3;--muted:#8b949e;--line:#273241;--green:#46d28c;--amber:#f2c14e;--blue:#58a6ff;--ink:#020617}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top left,#17324f 0,#0d1117 34%,#05070a 100%);color:var(--text);font-family:"Microsoft YaHei","Noto Serif SC",Georgia,"Times New Roman",serif}.shell{width:min(1080px,calc(100vw - 36px));margin:0 auto;padding:44px 0}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch}.card{background:linear-gradient(180deg,rgba(18,25,35,.94),rgba(10,14,20,.92));border:1px solid rgba(88,166,255,.18);border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.38);overflow:hidden}.hero-main{padding:34px}.eyebrow{font:700 12px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;color:var(--green);text-transform:uppercase}.title{font-size:42px;line-height:1.04;margin:16px 0 12px;letter-spacing:-.04em}.sub{color:#aab6c5;font-size:16px;line-height:1.7;margin:0;max-width:680px}.status-card{padding:24px;display:flex;flex-direction:column;justify-content:space-between}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 12px;border-radius:999px;background:#0b1220;color:#c9d1d9;font:700 12px/1 ui-monospace,monospace}.dot{width:9px;height:9px;border-radius:999px;background:var(--amber);box-shadow:0 0 22px var(--amber)}.dot.ok{background:var(--green);box-shadow:0 0 22px var(--green)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.form,.test{padding:26px}.form h2,.test h2{margin:0 0 18px;font-size:22px}.field{margin:16px 0}label{display:block;color:#c9d1d9;font-weight:700;margin:0 0 8px;font-size:13px}input,textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:#070b12;color:var(--text);padding:13px 14px;font:500 14px/1.35 ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei",monospace;outline:none}input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(88,166,255,.12)}.hint{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}button{border:0;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer;transition:.18s transform,.18s filter}.primary{background:var(--green);color:var(--ink)}.secondary{background:#1b2635;color:#dbe7f5;border:1px solid var(--line)}button:hover{transform:translateY(-1px);filter:brightness(1.06)}.result{min-height:190px;background:#05080d;border:1px solid var(--line);border-radius:18px;padding:16px;color:#dbe7f5;font:500 13px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow:auto}.toast{position:fixed;right:22px;bottom:22px;background:#0b1220;border:1px solid var(--line);padding:14px 16px;border-radius:16px;color:#e6edf3;box-shadow:0 16px 50px rgba(0,0,0,.4);display:none}.toast.show{display:block}.warn{color:var(--amber)}code{font-family:ui-monospace,Consolas,monospace;color:#dbe7f5}@media(max-width:820px){.hero,.grid{grid-template-columns:1fr}.title{font-size:34px}.shell{padding:24px 0}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="card hero-main">
+        <div class="eyebrow">LOCAL PROTOCOL BRIDGE</div>
+        <h1 class="title">Anthropic Messages<br/>&#36716; OpenAI Chat Completions</h1>
+        <p class="sub">&#26412;&#39029;&#29992;&#20110;&#31649;&#29702;&#26412;&#26426;&#20195;&#29702;&#37197;&#32622;&#12290;OpenAI &#23458;&#25143;&#31471;&#20351;&#29992; <b>http://127.0.0.1:4000/v1</b>&#65292;&#26381;&#21153;&#20250;&#36716;&#21457;&#21040;&#20320;&#37197;&#32622;&#30340; Anthropic <code>/v1/messages</code> &#19978;&#28216;&#12290;</p>
+      </div>
+      <aside class="card status-card">
+        <div><span class="pill"><span id="dot" class="dot"></span><span id="status">&#26816;&#27979;&#20013;</span></span></div>
+        <div>
+          <p class="hint">&#23433;&#20840;&#25552;&#31034;</p>
+          <p class="sub" style="font-size:14px">&#23494;&#38053;&#19981;&#20250;&#22312;&#39029;&#38754;&#22238;&#26174;&#65307;&#20445;&#23384;&#26102;&#30041;&#31354;&#20195;&#34920;&#27839;&#29992;&#24403;&#21069;&#23494;&#38053;&#12290;&#40664;&#35748;&#21482;&#30417;&#21548; 127.0.0.1&#12290;</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <div class="card form">
+        <h2>&#37197;&#32622;</h2>
+        <div class="field"><label>&#30417;&#21548;&#22320;&#22336;</label><input id="listen_addr" placeholder="127.0.0.1:4000"><div class="hint warn">&#20462;&#25913;&#30417;&#21548;&#22320;&#22336;&#38656;&#35201;&#37325;&#21551;&#26381;&#21153;&#25165;&#23436;&#20840;&#29983;&#25928;&#65307;&#20854;&#20182;&#37197;&#32622;&#21363;&#26102;&#29983;&#25928;&#12290;</div></div>
+        <div class="field"><label>&#19978;&#28216; Anthropic Messages URL</label><input id="upstream_messages_url" placeholder="http://host/v1/messages"></div>
+        <div class="row"><div class="field"><label>&#40664;&#35748;&#27169;&#22411;</label><input id="default_model" placeholder="gpt-5.5"></div><div class="field"><label>&#40664;&#35748; max_tokens</label><input id="default_max_tokens" type="number" min="1"></div></div>
+        <div class="field"><label>&#35831;&#27714;&#36229;&#26102;&#31186;&#25968;</label><input id="request_timeout_sec" type="number" min="1"></div>
+        <div class="field"><label><input id="allow_any_local_key" type="checkbox" style="width:auto;margin-right:8px">允许本机任意非空 API Key</label><div class="hint">仅建议 127.0.0.1 本机模式开启，用于兼容 Codex Desktop 这类会发送 sk-* key 的客户端。</div></div>
+        <div class="field"><label>&#19978;&#28216; Key</label><input id="upstream_key" type="password" placeholder="&#30041;&#31354;&#34920;&#31034;&#19981;&#20462;&#25913;"><div id="upstream_key_hint" class="hint"></div></div>
+        <div class="field"><label>&#26412;&#22320; OpenAI API Key</label><input id="local_api_key" type="password" placeholder="&#30041;&#31354;&#34920;&#31034;&#19981;&#20462;&#25913;"><div id="local_api_key_hint" class="hint"></div></div>
+        <div class="actions"><button class="primary" onclick="saveConfig()">&#20445;&#23384;&#37197;&#32622;</button><button class="secondary" onclick="loadConfig()">&#37325;&#26032;&#35835;&#21462;</button></div>
+      </div>
+      <div class="card test">
+        <h2>&#36830;&#36890;&#24615;&#27979;&#35797;</h2>
+        <div class="field"><label>&#27979;&#35797; Prompt</label><textarea id="prompt" rows="5">&#20320;&#22909;&#65292;&#21482;&#22238;&#22797;&#19968;&#21477;&#35805;&#30830;&#35748;&#26381;&#21153;&#21487;&#29992;</textarea></div>
+        <div class="actions"><button class="primary" onclick="runTest()">&#21457;&#36865;&#27979;&#35797;</button><button class="secondary" onclick="copyClientConfig()">&#22797;&#21046;&#23458;&#25143;&#31471;&#37197;&#32622;</button></div>
+        <div class="field"><label>&#32467;&#26524;</label><pre id="result" class="result">&#31561;&#24453;&#27979;&#35797;...</pre></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+async function loadConfig(){
+  const res = await fetch('/api/config');
+  const c = await res.json();
+  ['listen_addr','upstream_messages_url','default_model','default_max_tokens','request_timeout_sec'].forEach(k=>$(k).value=c[k]??'');
+  $('allow_any_local_key').checked = !!c.allow_any_local_key;
+  $('upstream_key').value=''; $('local_api_key').value='';
+  $('upstream_key_hint').textContent = c.has_upstream_key ? '当前已配置，上方留空则不修改' : '当前未配置';
+  $('local_api_key_hint').textContent = c.has_local_api_key ? '当前已配置，上方留空则不修改' : '当前未配置';
+  $('dot').classList.add('ok'); $('status').textContent='运行中';
+}
+async function saveConfig(){
+  const payload = { listen_addr:$('listen_addr').value.trim(), upstream_messages_url:$('upstream_messages_url').value.trim(), default_model:$('default_model').value.trim(), default_max_tokens:Number($('default_max_tokens').value||4096), request_timeout_sec:Number($('request_timeout_sec').value||120), allow_any_local_key:$('allow_any_local_key').checked, upstream_key:$('upstream_key').value.trim(), local_api_key:$('local_api_key').value.trim() };
+  const res = await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data = await res.json();
+  if(!res.ok){ $('result').textContent = JSON.stringify(data,null,2); toast('保存失败'); return; }
+  toast('配置已保存'); await loadConfig();
+}
+async function runTest(){
+  $('result').textContent='请求中...';
+  const res = await fetch('/api/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:$('prompt').value})});
+  const data = await res.json();
+  $('result').textContent=JSON.stringify(data,null,2);
+  toast(res.ok?'测试成功':'测试失败');
+}
+async function copyClientConfig(){
+  const text = `Base URL: http://127.0.0.1:4000/v1\nAPI Key: 你配置的本地 OpenAI API Key\nModel: ${$('default_model').value || 'gpt-5.5'}`;
+  await navigator.clipboard.writeText(text); toast('已复制');
+}
+loadConfig().catch(e=>{ $('status').textContent='异常'; $('result').textContent=String(e); });
+</script>
+</body>
+</html>

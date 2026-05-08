@@ -1,0 +1,41 @@
+# === Build artifacts ===
+*.exe
+*.exe~
+*.exe.new
+*.exe.bak
+*.dll
+*.so
+*.dylib
+
+# === Go ===
+/vendor/
+/go.sum
+
+# === Runtime files ===
+logs/
+proxy.log
+proxy.log.*
+proxy.out.log
+proxy.err.log
+proxy.pid
+
+# === Local configuration with secrets ===
+config.json
+
+# === Temporary request/response bodies ===
+*.tmp
+*.tmp.*
+*-body.json
+openai-*-test*.json
+anthropic-*-test*.json
+responses-*-test*.json
+
+# === OS / editor files ===
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

@@ -1,0 +1,10 @@
+{
+  "listen_addr": "127.0.0.1:4000",
+  "upstream_messages_url": "http://your-upstream-host/v1/messages",
+  "upstream_key": "your-upstream-key",
+  "local_api_key": "your-local-key",
+  "allow_any_local_key": true,
+  "default_model": "gpt-5.5",
+  "default_max_tokens": 4096,
+  "request_timeout_sec": 120
+}
